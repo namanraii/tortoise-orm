@@ -646,7 +646,9 @@ class DateField(Field[T_DATE], datetime.date):
         super().__init__(**kwargs)
 
     def to_python_value(self, value: Any) -> datetime.date | None:
-        if value is not None and not isinstance(value, datetime.date):
+        if isinstance(value, datetime.datetime):
+            value = value.date()
+        elif value is not None and not isinstance(value, datetime.date):
             value = parse_datetime(value).date()
         return value
 

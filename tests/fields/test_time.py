@@ -759,6 +759,18 @@ async def test_date_cast(db):
 
 
 @pytest.mark.asyncio
+async def test_date_from_datetime(db):
+    """Test date field converts a datetime to a date on the created instance."""
+    model = testmodels.DateFields
+    obj0 = await model.create(date=datetime(2026, 12, 13, 14, 30))
+    assert type(obj0.date) is date
+    assert obj0.date == date(2026, 12, 13)
+    obj = await model.get(id=obj0.id)
+    assert obj.date == obj0.date
+    assert await model.filter(date=date(2026, 12, 13)).count() == 1
+
+
+@pytest.mark.asyncio
 async def test_date_values(db):
     """Test date field in values() query."""
     model = testmodels.DateFields
